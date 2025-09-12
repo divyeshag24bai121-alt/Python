@@ -1,0 +1,65 @@
+
+#Zero division error
+try:
+    a=int(input("Enter the number: "))
+    b=a/0
+    print(b)
+except ZeroDivisionError:
+    print("The number cannot divided by zero")
+except ValueError:
+    print("The given input is not valid")
+except Exception as e:
+    print(f"Common exception {e}")
+finally:
+    print("All blocks are executed")
+The number cannot divided by zero
+All blocks are executed
+#File not found exception
+try:
+    a=input("Enter the file name:")
+    with open(a, "r") as file:
+        data=file.read() 
+        print("File Content: \n") 
+        print(data)
+except FileNotFoundError:
+    print("The text file is not found")
+except Exception as e:
+    print(f"Common exception {e}")
+finally:
+    print("All blocks are executed")
+The text file is not found
+All blocks are executed
+#Age Validation
+def checkage(age):
+    if age<0:
+        raise ValueError("Age cannot be negative")
+    else:
+        print("Age is valid")
+try:
+    age=int(input("Enter the age:"))
+    checkage(age)
+except ValueError as e:
+    print("Error:",e)
+Age is valid
+#Index error
+try:
+    a=[2,3,4,5]
+    b=int(input("Enter the index value:"))
+    print(a[b])
+except IndexError:
+    print("The given value is out of the index")
+The given value is out of the index
+#value error
+try:
+    a=int(input("Enter the number:"))
+    print(a)
+except ValueError:
+    print("Invalid value")
+Invalid value
+#Key error
+try:
+    d={"name": "ashifa", "age":18}
+    e=input("Enter the key:")
+    print(d[e])
+except KeyError:
+    print("The given key value is not pre
