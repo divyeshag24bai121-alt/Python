@@ -1,0 +1,110 @@
+class student1:
+    def show(self):
+        print("Welcome")
+d=student1()
+d.show()
+Welcome
+class sum:
+    def add(self,a,b):
+        print(a+b)
+s=sum()
+s.add(6,4)
+10
+class student:
+    def __init__(self,name,grade):
+        self.name=name
+        self.grade=grade
+    def display(self):
+        print("Name: ",self.name)
+        print("Grade: ",self.grade)
+s=student("Niharika","O")
+s.display()
+a=student("ILamathi","D+")
+a.display()
+Name:  Niharika
+Grade:  O
+Name:  ILamathi
+Grade:  D+
+import builtins   # to make sure we always use the real sum()
+
+class student:
+    def __init__(self, name, rollno, marks):
+        self.name = name
+        self.rollno = rollno
+        self.marks = marks
+    def display(self):
+        print("Name: ", self.name)
+        print("Roll number: ", self.rollno)
+        print("Marks: ", self.marks)
+    def average(self):
+        if len(self.marks) == 0:
+            return 0   
+        return builtins.sum(self.marks) / len(self.marks)
+    def grade(self):
+        avg = self.average()
+        if avg >= 90:
+            return "A"
+        elif avg >= 75:
+            return "B"
+        elif avg >= 65:
+            return "C"
+        else:
+s = student("Niharika", 135, [90, 92, 98])
+s.display()
+print("Average: ", s.average())
+print("Grade: ", s.grade())
+Name:  Niharika
+Roll number:  135
+Marks:  [90, 92, 98]
+Average:  93.33333333333333
+Grade:  A
+class bank_acc:
+    def __init__(self, acc_holder, balance=0):
+        self.acc_holder = acc_holder
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        print(f"Deposit: {amount}, New Balance: {self.balance}")
+
+    def withdraw(self, amount):
+        if self.balance >= amount:  
+            self.balance -= amount  
+            print(f"Withdraw: {amount}, New Balance: {self.balance}")
+        else:
+            print("Insufficient Balance")
+a = bank_acc("Niharika", 1000)
+a.deposit(2000)
+a.withdraw(1000)
+a.deposit(4000)
+a.withdraw(2000)
+a.deposit(800)
+a.withdraw(4000)
+Deposit: 2000, New Balance: 3000
+Withdraw: 1000, New Balance: 2000
+Deposit: 4000, New Balance: 6000
+Withdraw: 2000, New Balance: 4000
+Deposit: 800, New Balance: 4800
+Withdraw: 4000, New Balance: 800
+class bank_acc:
+    def __init__(self,acc_holder,balance=0):
+        self.acc_holder=acc_holder
+        self.balance=balance
+    def deposit(self,amount):
+        self.balance+=amount
+        print("Deposit: ",amount, "New Balance: ",self.balance)
+    def withdraw(self,amount):
+        if self.balance>=amount:
+            self.balance-=amount
+            print(f"Withdraw: {amount}, New Balance: {self.balance}")
+        else:
+            print("Insufficient Balance")
+name=input("Enter the name: ")
+print("Account holder: ",name)
+account=bank_acc(name,2000)
+deposit=int(input("Enter the amount to deposit: "))
+account.deposit(deposit)
+withdraw=int(input("Enter the amount to withdraw: "))
+account.withdraw(withdraw)
+Account holder:  Niharika
+Deposit:  3000 New Balance:  5000
