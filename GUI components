@@ -1,0 +1,45 @@
+import tkinter as tk
+from tkinter import ttk
+from tkinter import scrolledtext
+win=tk.Tk() # creating an instance
+win.title("My GUI Page")
+win.geometry("300x250")
+label_name=tk.Label(win, text="Enter your Name : ")
+label_name.pack(pady=5)
+#entry widget (single line text box)
+entry_name=tk.Entry(win, width=30)
+entry_name.pack(pady=5)
+#lable for text (multiline text box)
+tk.Label(win,  text="enter your address : ").pack(pady=5)
+#text widget (multi line text box)
+text_address=tk.Text(win, height=5,width=30)
+text_address.pack(pady=5)
+# combo box widget
+tk.Label(win ,text="Choose the country").pack(pady=5)
+country=ttk.Combobox(win, values=["USA","India","UK","China","Singapore"],state="readonly").pack(pady=5)#country.current(0)
+win.title("Radio Button and ScrolledText Example")
+win.geometry("400x350")
+# Label for radio buttons
+tk.Label(win, text="Select your gender:").pack(pady=5)
+# Variable to hold selected radio button value
+gender_var = tk.StringVar(value="Male") # default selection
+# Create radio buttons
+tk.Radiobutton(win, text="Male", variable=gender_var,
+value="Male").pack(anchor="w")
+tk.Radiobutton(win, text="Female", variable=gender_var,
+value="Female").pack(anchor="w")
+tk.Radiobutton(win, text="Other", variable=gender_var,
+value="Other").pack(anchor="w")
+tk.Label(win, text="Write your comments:").pack(pady=10)
+# Create scrolled text widget
+text_area = scrolledtext.ScrolledText(win, width=40, height=8,
+wrap=tk.WORD)
+text_area.pack()
+# Function to display selected data
+def submit():
+    gender = gender_var.get()
+    comments = text_area.get("1.0", tk.END).strip()
+    print(f"Gender: {gender}\nComments: {comments}")
+# Submit button
+tk.Button(win, text="Submit", command=submit).pack(pady=15)
+win.mainloop()
