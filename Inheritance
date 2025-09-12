@@ -1,0 +1,76 @@
+class Car:   
+    def __init__(self, model, price):
+        self.model = model
+        self.price = price    
+    def show(self):
+        print(f"Model of the car: {self.model}")
+        print(f"Price of the car: {self.price}")
+class ECar(Car):   # Inherit from Car
+    def __init__(self, model, price, capacity):
+        super().__init__(model, price)   # Call parent constructor
+        self.capacity = capacity
+    def display(self):
+        print(f"Model of the car: {self.model}")
+        print(f"Price of the car: {self.price}")
+        print(f"Battery capacity: {self.capacity}")
+a = ECar("Morris Garage", 2000000, 230)
+a.display()
+Model of the car: Morris Garage
+Price of the car: 2000000
+Battery capacity: 230
+class book:
+    def __init__(self, title, price):
+        self.title = title
+        self.price = price
+    def show(self):
+        print(f"Title of the book: {self.title}")
+        print(f"Price of the book: {self.price}")
+class author:
+    def __init__(self, name):
+        self.name = name
+    def showauthor(self):
+        print("Name of the author",self.name)
+class library_book(book, author):
+    def __init__(self, title, price, name, copies):
+        book.__init__(self, title, price)   
+        author.__init__(self, name)        
+        self.copies = copies
+    def display(self):
+        self.show()         
+        self.showauthor()    
+        print(f"Copies: {self.copies}")
+a = library_book("Harry Potter", 300, "J.K. Rowling", 2)
+a.display()
+Title of the book: Harry Potter
+Price of the book: 300
+Name of the author J.K. Rowling
+Copies: 2
+class shape:
+    def area(self):
+        pass
+class square(shape):
+    def __init__(self, side):
+        self.side=side
+    def area(self):
+        return self.side*self.side
+class rectangle(shape):
+    def __init__(self,l,b):
+        self.l=l
+        self.b=b
+    def area(self):
+        return self.l*self.b
+class triangle(shape):
+    def __init__(self,base,h):
+        self.base=base
+        self.h=h
+    def area(self):
+        return 0.5*self.base*self.h
+a=square(5)
+print("Area of square:", a.area())
+b=rectangle(2,3)
+print("Area of rectangle:",b.area())
+c=triangle(4,6)
+print("Area of triangle:", c.area())
+Area of square: 25
+Area of rectangle: 6
+Area of triangle: 12.0
